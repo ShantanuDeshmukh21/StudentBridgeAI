@@ -29,6 +29,6 @@ StudentBridge AI assists students with academic and career decisions, so it is d
 - The app explicitly does not provide legal, financial, medical, or licensed career-counseling advice, and says so when a request strays into that territory.
 
 ## 7. Cost and rate-limit awareness
-- The Claude client wrapper enforces `max_tokens` limits and centralizes retry logic to avoid runaway API usage from a single session.
+- Every feature goes through one `ClaudeClient`, which centralizes model selection and enforces a configured `max_tokens` cap (`CLAUDE_MAX_TOKENS`) on every call, so no feature can silently request an unbounded response.
 
 _This document is expanded as each feature is implemented with feature-specific considerations._

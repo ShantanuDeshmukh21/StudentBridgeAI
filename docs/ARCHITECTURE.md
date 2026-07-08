@@ -1,6 +1,6 @@
 # Architecture
 
-_This document is updated as the project develops. Current status: scaffolding, core infra, all four features, and main app polish complete; documentation finalization and final review remain._
+_This document is updated as the project develops. Current status: scaffolding, core infra, all four features, main app polish, and documentation finalization complete; final review and release remain._
 
 ## Overview
 StudentBridge AI is a Streamlit application backed by the Anthropic Claude API. It is organized in layers so that UI, business logic, prompt engineering, and the API client can each be changed or tested independently.
@@ -42,7 +42,7 @@ Single point of contact with the Anthropic API. `ClaudeClient` owns model select
 Cross-cutting guardrails applied to every feature: `BASE_SYSTEM_PROMPT` (scope boundaries, anti-fabrication, anti-bias instructions injected into every Claude call), `with_disclaimer()` (appends the AI-generated-content disclaimer to feature output), and `find_sensitive_data_warnings()` (a best-effort heuristic check for SSN/credit-card-shaped input, used to warn users before their text is sent to the API). See [RESPONSIBLE_AI.md](RESPONSIBLE_AI.md).
 
 ## Testing strategy
-Feature services and the Claude client wrapper are unit tested with mocked API responses (`unittest.mock`), so the test suite runs without network access or API cost. UI code (Streamlit pages) is kept thin specifically so it doesn't need its own test coverage beyond manual verification.
+Feature services and the Claude client wrapper are unit tested with mocked API responses (`unittest.mock`), so the test suite runs without network access or API cost. UI code (Streamlit pages) is kept thin specifically so it doesn't need its own test coverage in `tests/` — instead, each page was verified during development with Streamlit's `AppTest` harness (`streamlit.testing.v1`), which runs a page headlessly and lets us assert on rendered errors and warnings. This is how the `validate_request()`-before-`ClaudeClient()` ordering (see above) was caught and confirmed fixed for every feature.
 
 ## Milestones
 1. Scaffolding (repo structure, config files) — done
@@ -52,5 +52,5 @@ Feature services and the Claude client wrapper are unit tested with mocked API r
 5. Internship Prep feature — done
 6. Task Prioritizer feature — done
 7. Main app polish (landing page, navigation) — done
-8. Documentation finalization
+8. Documentation finalization — done
 9. Final review and release

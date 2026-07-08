@@ -2,7 +2,7 @@
 
 A Claude-powered assistant that helps college and graduate students with study planning, academic organization, professional email drafting, internship preparation, and task prioritization.
 
-> **Status: under active development.** This README is updated as each milestone lands — see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full design.
+> **Status: feature-complete, finishing final review before v1.0.** All four features below are implemented and tested; see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full design and current milestone status.
 
 ## Features
 - [x] Study Planner — turn a course load and deadlines into a structured study schedule
@@ -51,6 +51,7 @@ studentbridge-ai/
    ```
    streamlit run app.py
    ```
+   `app.py` is the landing page — it links to each feature page and summarizes the responsible AI commitments below.
 
 ## Responsible AI
 This project treats responsible AI as a core design requirement, not an afterthought. See [docs/RESPONSIBLE_AI.md](docs/RESPONSIBLE_AI.md) for details on disclaimers, data handling, and transparency measures baked into every feature.
@@ -60,6 +61,7 @@ Run tests with:
 ```
 pytest
 ```
+The suite (27 tests as of this writing) unit tests every feature service and the Claude client wrapper against mocked API responses — no network access or API key required to run it.
 
 ## License
 MIT (see [LICENSE](LICENSE))
