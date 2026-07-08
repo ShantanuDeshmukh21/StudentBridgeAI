@@ -11,7 +11,7 @@ A Claude-powered assistant that helps college and graduate students with study p
 - [ ] Task Prioritizer — turn a messy task list into a prioritized action plan
 
 ## Tech Stack
-- Python 3.10+
+- Python 3.9+
 - [Streamlit](https://streamlit.io/) for the UI
 - [Anthropic Claude API](https://docs.anthropic.com/) for AI generation
 - `pytest` for testing
@@ -35,7 +35,7 @@ studentbridge-ai/
 1. Clone the repo and create a virtual environment.
 2. Install dependencies:
    ```
-   pip install -r requirements.txt
+   pip install -r requirements-dev.txt   # includes pytest; use requirements.txt for production
    pip install -e .
    ```
 3. Copy `.env.example` to `.env` and add your Anthropic API key:
