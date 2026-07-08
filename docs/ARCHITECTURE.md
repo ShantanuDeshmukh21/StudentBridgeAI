@@ -1,6 +1,6 @@
 # Architecture
 
-_This document is updated as the project develops. Current status: scaffolding, core infra, and all four features (Study Planner, Email Drafter, Internship Prep, Task Prioritizer) complete; main app polish and documentation finalization remain._
+_This document is updated as the project develops. Current status: scaffolding, core infra, all four features, and main app polish complete; documentation finalization and final review remain._
 
 ## Overview
 StudentBridge AI is a Streamlit application backed by the Anthropic Claude API. It is organized in layers so that UI, business logic, prompt engineering, and the API client can each be changed or tested independently.
@@ -22,7 +22,7 @@ Responsible AI Layer (src/studentbridge/responsible_ai.py)
 ## Layers
 
 ### UI (`pages/`, `app.py`)
-One Streamlit page per feature. Pages collect user input, call a feature service, and render the result. Pages contain no prompt text and make no direct API calls.
+One Streamlit page per feature. Pages collect user input, call a feature service, and render the result. Pages contain no prompt text and make no direct API calls. `app.py` is the landing page: it links to each feature page via `st.page_link` and summarizes the responsible AI commitments, but contains no feature logic itself.
 
 ### Feature services (`src/studentbridge/features/`)
 Each feature (Study Planner, Email Drafter, Internship Prep, Task Prioritizer) has a service module that: validates input, builds a prompt from a template, calls the Claude client wrapper, and returns structured output to the UI.
@@ -51,6 +51,6 @@ Feature services and the Claude client wrapper are unit tested with mocked API r
 4. Email Drafter feature — done
 5. Internship Prep feature — done
 6. Task Prioritizer feature — done
-7. Main app polish (landing page, navigation)
+7. Main app polish (landing page, navigation) — done
 8. Documentation finalization
 9. Final review and release
