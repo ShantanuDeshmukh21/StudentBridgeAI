@@ -4,8 +4,8 @@ A Claude-powered assistant that helps college and graduate students with study p
 
 > **Status: under active development.** This README is updated as each milestone lands — see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full design.
 
-## Features (planned)
-- [ ] Study Planner — turn a course load and deadlines into a structured study schedule
+## Features
+- [x] Study Planner — turn a course load and deadlines into a structured study schedule
 - [ ] Email Drafter — draft professional emails to professors, recruiters, and advisors
 - [ ] Internship Prep — tailored prep guidance (resume feedback, interview practice, application strategy)
 - [ ] Task Prioritizer — turn a messy task list into a prioritized action plan
