@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from studentbridge.claude_client import ClaudeClientProtocol
 from studentbridge.prompts.email_drafter import build_user_prompt
 from studentbridge.responsible_ai import BASE_SYSTEM_PROMPT, find_sensitive_data_warnings, with_disclaimer
 
@@ -38,7 +39,7 @@ def validate_request(request: EmailDraftRequest) -> None:
         raise EmailDraftValidationError("Please list the key points the email should cover.")
 
 
-def generate_email_draft(request: EmailDraftRequest, client) -> EmailDraftResult:
+def generate_email_draft(request: EmailDraftRequest, client: ClaudeClientProtocol) -> EmailDraftResult:
     """Draft an email via Claude. `client` needs only a `.generate(system_prompt,
     user_prompt)` method, so tests can inject a fake without touching the real API."""
     validate_request(request)

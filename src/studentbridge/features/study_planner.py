@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from studentbridge.claude_client import ClaudeClientProtocol
 from studentbridge.prompts.study_planner import build_user_prompt
 from studentbridge.responsible_ai import BASE_SYSTEM_PROMPT, find_sensitive_data_warnings, with_disclaimer
 
@@ -37,7 +38,7 @@ def validate_request(request: StudyPlanRequest) -> None:
         raise StudyPlanValidationError("Available study hours per week must be greater than zero.")
 
 
-def generate_study_plan(request: StudyPlanRequest, client) -> StudyPlanResult:
+def generate_study_plan(request: StudyPlanRequest, client: ClaudeClientProtocol) -> StudyPlanResult:
     """Build a study plan via Claude. `client` needs only a `.generate(system_prompt,
     user_prompt)` method, so tests can inject a fake without touching the real API."""
     validate_request(request)

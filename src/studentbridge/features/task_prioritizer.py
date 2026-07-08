@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from studentbridge.claude_client import ClaudeClientProtocol
 from studentbridge.prompts.task_prioritizer import build_user_prompt
 from studentbridge.responsible_ai import BASE_SYSTEM_PROMPT, find_sensitive_data_warnings, with_disclaimer
 
@@ -32,7 +33,7 @@ def validate_request(request: TaskPrioritizerRequest) -> None:
         raise TaskPrioritizerValidationError("Please list the tasks you'd like help prioritizing.")
 
 
-def generate_task_priorities(request: TaskPrioritizerRequest, client) -> TaskPrioritizerResult:
+def generate_task_priorities(request: TaskPrioritizerRequest, client: ClaudeClientProtocol) -> TaskPrioritizerResult:
     """Produce a prioritized action plan via Claude. `client` needs only a `.generate(system_prompt,
     user_prompt)` method, so tests can inject a fake without touching the real API."""
     validate_request(request)

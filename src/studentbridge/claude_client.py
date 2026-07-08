@@ -26,6 +26,17 @@ class MessagesClient(Protocol):
     def create(self, **kwargs): ...
 
 
+class ClaudeClientProtocol(Protocol):
+    """The interface feature services depend on.
+
+    Feature `generate_*` functions type their `client` parameter against this
+    instead of the concrete `ClaudeClient`, so fake clients in tests are
+    checked against the same contract real pages rely on.
+    """
+
+    def generate(self, system_prompt: str, user_prompt: str) -> str: ...
+
+
 class ClaudeClient:
     def __init__(self, settings: Settings | None = None, messages_client: MessagesClient | None = None):
         self._settings = settings or load_settings()

@@ -33,7 +33,7 @@ Each feature module exposes a `validate_request()` function, and **pages call it
 Prompt text lives here, separate from business logic, so prompts can be iterated on and tested without touching feature code.
 
 ### Claude client wrapper (`src/studentbridge/claude_client.py`)
-Single point of contact with the Anthropic API. `ClaudeClient` owns model selection, token limits, and temperature (all sourced from `Settings`), wraps `anthropic.APIError` into a `ClaudeClientError`, and accepts an injected `messages_client` so feature tests never need a real API key or network access. Every feature goes through `ClaudeClient.generate(system_prompt, user_prompt)`.
+Single point of contact with the Anthropic API. `ClaudeClient` owns model selection, token limits, and temperature (all sourced from `Settings`), wraps `anthropic.APIError` into a `ClaudeClientError`, and accepts an injected `messages_client` so feature tests never need a real API key or network access. Every feature goes through `ClaudeClient.generate(system_prompt, user_prompt)`. Feature services type their `client` parameter as `ClaudeClientProtocol` — a structural Protocol covering just `.generate()` — so the fakes used in tests are checked against the same contract the real client and Streamlit pages rely on, without importing the concrete class.
 
 ### Config (`src/studentbridge/config.py`)
 `load_settings()` reads `ANTHROPIC_API_KEY`, `CLAUDE_MODEL`, `CLAUDE_MAX_TOKENS`, and `CLAUDE_TEMPERATURE` from the environment (via `.env` in development) into an immutable `Settings` dataclass, with sane defaults for everything except the API key. It's a function rather than a cached singleton so tests can override `os.environ` per case. The API key is never hardcoded or logged.

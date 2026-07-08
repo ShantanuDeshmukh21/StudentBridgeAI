@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from studentbridge.claude_client import ClaudeClientProtocol
 from studentbridge.prompts.internship_prep import build_user_prompt
 from studentbridge.responsible_ai import BASE_SYSTEM_PROMPT, find_sensitive_data_warnings, with_disclaimer
 
@@ -39,7 +40,7 @@ def validate_request(request: InternshipPrepRequest) -> None:
         )
 
 
-def generate_internship_prep(request: InternshipPrepRequest, client) -> InternshipPrepResult:
+def generate_internship_prep(request: InternshipPrepRequest, client: ClaudeClientProtocol) -> InternshipPrepResult:
     """Produce prep guidance via Claude. `client` needs only a `.generate(system_prompt,
     user_prompt)` method, so tests can inject a fake without touching the real API."""
     validate_request(request)
