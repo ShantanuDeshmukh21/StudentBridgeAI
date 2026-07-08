@@ -32,7 +32,12 @@ studentbridge-ai/
 ```
 
 ## Setup
-1. Clone the repo and create a virtual environment.
+1. Clone the repo and create a virtual environment:
+   ```
+   python -m venv .venv
+   .venv\Scripts\activate      # Windows
+   source .venv/bin/activate   # macOS/Linux
+   ```
 2. Install dependencies:
    ```
    pip install -r requirements-dev.txt   # includes pytest; use requirements.txt for production

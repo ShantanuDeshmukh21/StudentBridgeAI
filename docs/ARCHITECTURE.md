@@ -1,6 +1,6 @@
 # Architecture
 
-_This document is updated as the project develops. Current status: scaffolding complete, core infra in progress._
+_This document is updated as the project develops. Current status: scaffolding and core infra complete; features not yet implemented._
 
 ## Overview
 StudentBridge AI is a Streamlit application backed by the Anthropic Claude API. It is organized in layers so that UI, business logic, prompt engineering, and the API client can each be changed or tested independently.
@@ -31,20 +31,20 @@ Each feature (Study Planner, Email Drafter, Internship Prep, Task Prioritizer) h
 Prompt text lives here, separate from business logic, so prompts can be iterated on and tested without touching feature code.
 
 ### Claude client wrapper (`src/studentbridge/claude_client.py`)
-Single point of contact with the Anthropic API. Owns model selection, token limits, temperature, retries, and error handling. Every feature goes through this wrapper, so API behavior is consistent and changes (e.g. model upgrades) happen in one place.
+Single point of contact with the Anthropic API. `ClaudeClient` owns model selection, token limits, and temperature (all sourced from `Settings`), wraps `anthropic.APIError` into a `ClaudeClientError`, and accepts an injected `messages_client` so feature tests never need a real API key or network access. Every feature goes through `ClaudeClient.generate(system_prompt, user_prompt)`.
 
 ### Config (`src/studentbridge/config.py`)
-Loads settings from environment variables (via `.env` in development). The API key is never hardcoded or logged.
+`load_settings()` reads `ANTHROPIC_API_KEY`, `CLAUDE_MODEL`, `CLAUDE_MAX_TOKENS`, and `CLAUDE_TEMPERATURE` from the environment (via `.env` in development) into an immutable `Settings` dataclass, with sane defaults for everything except the API key. It's a function rather than a cached singleton so tests can override `os.environ` per case. The API key is never hardcoded or logged.
 
 ### Responsible AI (`src/studentbridge/responsible_ai.py`)
-Cross-cutting guardrails applied to every feature: output disclaimers, input validation, and transparency labeling. See [RESPONSIBLE_AI.md](RESPONSIBLE_AI.md).
+Cross-cutting guardrails applied to every feature: `BASE_SYSTEM_PROMPT` (scope boundaries, anti-fabrication, anti-bias instructions injected into every Claude call), `with_disclaimer()` (appends the AI-generated-content disclaimer to feature output), and `find_sensitive_data_warnings()` (a best-effort heuristic check for SSN/credit-card-shaped input, used to warn users before their text is sent to the API). See [RESPONSIBLE_AI.md](RESPONSIBLE_AI.md).
 
 ## Testing strategy
 Feature services and the Claude client wrapper are unit tested with mocked API responses (`unittest.mock`), so the test suite runs without network access or API cost. UI code (Streamlit pages) is kept thin specifically so it doesn't need its own test coverage beyond manual verification.
 
 ## Milestones
 1. Scaffolding (repo structure, config files) — done
-2. Core infra: config, Claude client wrapper, responsible AI guardrails
+2. Core infra: config, Claude client wrapper, responsible AI guardrails — done
 3. Study Planner feature
 4. Email Drafter feature
 5. Internship Prep feature
