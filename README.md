@@ -8,7 +8,7 @@ A Claude-powered assistant that helps college and graduate students with study p
 - [x] Study Planner — turn a course load and deadlines into a structured study schedule
 - [x] Email Drafter — draft professional emails to professors, recruiters, and advisors
 - [x] Internship Prep — tailored prep guidance (resume feedback, interview practice, application strategy)
-- [ ] Task Prioritizer — turn a messy task list into a prioritized action plan
+- [x] Task Prioritizer — turn a messy task list into a prioritized action plan
 
 ## Tech Stack
 - Python 3.9+

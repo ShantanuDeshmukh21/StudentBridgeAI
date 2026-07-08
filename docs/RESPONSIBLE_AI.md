@@ -23,6 +23,7 @@ StudentBridge AI assists students with academic and career decisions, so it is d
 ## 5. Fairness and bias mitigation
 - Internship/career prep prompts are written to avoid assumptions about a student's background, demographics, or prior achievement, and focus on the concrete inputs the student provides (major, target role, experience).
 - The Internship Prep feature's prompt template explicitly instructs Claude to base feedback only on the background and materials the student actually provided, rather than inferring qualifications, so weaker self-reported backgrounds aren't penalized by assumption.
+- The Task Prioritizer feature's prompt template instructs Claude not to invent deadlines, courses, or constraints the student didn't mention, and to say explicitly (rather than silently drop tasks) if the list exceeds the time available — so the plan reflects only what the student actually reported.
 
 ## 6. Scope boundaries
 - The app explicitly does not provide legal, financial, medical, or licensed career-counseling advice, and says so when a request strays into that territory.
