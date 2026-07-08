@@ -6,6 +6,9 @@ build-backend = "setuptools.build_meta"
 name = "studentbridge-ai"
 version = "0.1.0"
 description = "Claude-powered assistant for student academic organization and career prep"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Shantanu Deshmukh" }]
 requires-python = ">=3.9"
 
 [tool.setuptools.packages.find]

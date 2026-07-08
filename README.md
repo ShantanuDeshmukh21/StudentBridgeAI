@@ -2,7 +2,7 @@
 
 A Claude-powered assistant that helps college and graduate students with study planning, academic organization, professional email drafting, internship preparation, and task prioritization.
 
-> **Status: feature-complete, finishing final review before v1.0.** All four features below are implemented and tested; see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full design and current milestone status.
+> **Status: v1.0.** All four features below are implemented, tested, and reviewed; see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full design.
 
 ## Features
 - [x] Study Planner — turn a course load and deadlines into a structured study schedule
@@ -52,6 +52,9 @@ studentbridge-ai/
    streamlit run app.py
    ```
    `app.py` is the landing page — it links to each feature page and summarizes the responsible AI commitments below.
+
+## Deployment
+The app has no server-side state or database, so it deploys as-is to [Streamlit Community Cloud](https://streamlit.io/cloud): point it at `app.py` on the `main` branch and set `ANTHROPIC_API_KEY` (and optionally `CLAUDE_MODEL`, `CLAUDE_MAX_TOKENS`, `CLAUDE_TEMPERATURE`) as app secrets rather than committing a `.env` file. Any other host that can run `streamlit run app.py` with those same environment variables works the same way.
 
 ## Responsible AI
 This project treats responsible AI as a core design requirement, not an afterthought. See [docs/RESPONSIBLE_AI.md](docs/RESPONSIBLE_AI.md) for details on disclaimers, data handling, and transparency measures baked into every feature.

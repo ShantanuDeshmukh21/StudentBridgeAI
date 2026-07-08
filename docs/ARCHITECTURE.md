@@ -1,6 +1,6 @@
 # Architecture
 
-_This document is updated as the project develops. Current status: scaffolding, core infra, all four features, main app polish, and documentation finalization complete; final review and release remain._
+_This document is updated as the project develops. Current status: all planned milestones complete; this is the v1.0 release._
 
 ## Overview
 StudentBridge AI is a Streamlit application backed by the Anthropic Claude API. It is organized in layers so that UI, business logic, prompt engineering, and the API client can each be changed or tested independently.
@@ -53,4 +53,4 @@ Feature services and the Claude client wrapper are unit tested with mocked API r
 6. Task Prioritizer feature — done
 7. Main app polish (landing page, navigation) — done
 8. Documentation finalization — done
-9. Final review and release
+9. Final review and release — done
