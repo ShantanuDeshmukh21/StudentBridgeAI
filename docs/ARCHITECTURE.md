@@ -1,6 +1,6 @@
 # Architecture
 
-_This document is updated as the project develops. Current status: scaffolding, core infra, and the Study Planner feature complete; three features remain._
+_This document is updated as the project develops. Current status: scaffolding, core infra, Study Planner, and Email Drafter complete; two features remain._
 
 ## Overview
 StudentBridge AI is a Streamlit application backed by the Anthropic Claude API. It is organized in layers so that UI, business logic, prompt engineering, and the API client can each be changed or tested independently.
@@ -48,7 +48,7 @@ Feature services and the Claude client wrapper are unit tested with mocked API r
 1. Scaffolding (repo structure, config files) — done
 2. Core infra: config, Claude client wrapper, responsible AI guardrails — done
 3. Study Planner feature — done
-4. Email Drafter feature
+4. Email Drafter feature — done
 5. Internship Prep feature
 6. Task Prioritizer feature
 7. Main app polish (landing page, navigation)

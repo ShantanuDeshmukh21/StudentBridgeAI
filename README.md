@@ -6,7 +6,7 @@ A Claude-powered assistant that helps college and graduate students with study p
 
 ## Features
 - [x] Study Planner — turn a course load and deadlines into a structured study schedule
-- [ ] Email Drafter — draft professional emails to professors, recruiters, and advisors
+- [x] Email Drafter — draft professional emails to professors, recruiters, and advisors
 - [ ] Internship Prep — tailored prep guidance (resume feedback, interview practice, application strategy)
 - [ ] Task Prioritizer — turn a messy task list into a prioritized action plan
 
